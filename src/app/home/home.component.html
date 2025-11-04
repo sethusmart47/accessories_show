@@ -1,0 +1,41 @@
+<div class="main-container">
+  <div class="card">
+    <div class="card-header">
+      <h3>Employee Accessories Lookup</h3>
+    </div>
+
+    <div class="card-body">
+      <div class="search-section">
+        <label for="empCode">Enter Employee Code:</label>
+        <input
+          id="empCode"
+          type="text"
+          [(ngModel)]="empCode"
+          placeholder="e.g. EMP123"
+        />
+        <button (click)="searchEmployee()">Search</button>
+      </div>
+
+      <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+      <table *ngIf="results.length > 0">
+        <thead>
+          <tr>
+            <th *ngFor="let head of headers">{{ head }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of results">
+            <td *ngFor="let head of headers">
+              {{ row[head.toLowerCase()] }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="results.length === 0 && empCode">
+        <p>No matching employee found.</p>
+      </div>
+    </div>
+  </div>
+</div>
